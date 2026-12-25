@@ -1,0 +1,25 @@
+{
+  "name": "gamchat",
+  "private": true,
+  "version": "0.1.0",
+  "description": "GAMchat — decentralized, end-to-end encrypted P2P group chat for friends (React Native / Expo + WebRTC)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=@gamchat/protocol && npm run build --workspace=@gamchat/signaling",
+    "test": "npm run test --workspace=@gamchat/protocol && npm run test --workspace=@gamchat/signaling",
+    "typecheck": "npm run typecheck --workspace=@gamchat/protocol && npm run typecheck --workspace=@gamchat/signaling && npm run typecheck --workspace=@gamchat/mobile",
+    "signaling:dev": "npm run dev --workspace=@gamchat/signaling",
+    "signaling:start": "npm run start --workspace=@gamchat/signaling",
+    "mobile:start": "npm run start --workspace=@gamchat/mobile",
+    "mobile:web": "npm run web --workspace=@gamchat/mobile"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

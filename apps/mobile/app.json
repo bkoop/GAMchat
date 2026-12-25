@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "GAMchat",
+    "slug": "gamchat",
+    "version": "0.1.0",
+    "scheme": "gamchat",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.bkoop.gamchat",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Scan friend invite QR codes to join encrypted chats.",
+        "NSMicrophoneUsageDescription": "Record end-to-end encrypted voice notes.",
+        "NSPhotoLibraryUsageDescription": "Share end-to-end encrypted photos with your friends."
+      }
+    },
+    "android": {
+      "package": "com.bkoop.gamchat",
+      "permissions": [
+        "CAMERA",
+        "RECORD_AUDIO",
+        "INTERNET",
+        "ACCESS_NETWORK_STATE"
+      ]
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-audio",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow GAMchat to scan invite QR codes."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow GAMchat to send encrypted photos."
+        }
+      ]
+    ]
+  }
+}
