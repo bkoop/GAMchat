@@ -59,7 +59,17 @@ docker run -p 8787:8787 gamchat-signaling
 Default health endpoint: `http://localhost:8787/health`  
 Default WebSocket URL: `ws://localhost:8787` (configure a `wss://` URL in **Settings** inside the app for friends over the internet).
 
-### 4. Run the mobile app
+### 4. Install on Android (no computer needed)
+
+Every push to `main` runs the **Build Android APK** GitHub Action and attaches a standalone **`GAMchat.apk`** to the **`android-latest`** release:
+
+1. Open [Releases](https://github.com/bkoop/GAMchat/releases) on your Android phone.
+2. Download **`GAMchat.apk`** and tap it to install (allow "Install unknown apps" once).
+3. In **Settings → Signaling Server**, enter your deployed `wss://...` signaling URL (or `ws://<LAN-IP>:8787` on home Wi-Fi).
+
+> You can also trigger a fresh build anytime from the **Actions** tab (**Build Android APK → Run workflow**).
+
+### 5. Run the mobile app locally (dev build)
 
 Because `react-native-webrtc` includes native code, use an **Expo Development Build** for full P2P WebRTC on iOS/Android:
 
